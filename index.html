@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ProofOfLaunch — public proof for every launch</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="assets/logo.webp" alt="ProofOfLaunch P logo">
+  <div>
+    <h1>ProofOfLaunch</h1>
+    <p>Turn launch claims into a public proof card. Verified items are confirmed with read-only checks; everything else stays labelled creator-reported.</p>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel" aria-label="Launch disclosures">
+    <div class="preset-row">
+      <button type="button" id="presetStrong">Load strong sample</button>
+      <button type="button" id="presetRisky">Load risky sample</button>
+    </div>
+    <label>Project name <input id="projectName" type="text"></label>
+    <label>Ticker <input id="ticker" type="text"></label>
+    <label>Chain <input id="chain" type="text"></label>
+    <label>Contract address <input id="contractAddress" type="text" placeholder="0x..."></label>
+    <label>Liquidity lock (months) <input id="liquidityLockMonths" type="number" min="0" max="60"></label>
+    <label>LP pair address (optional, for on-chain lock check) <input id="pairAddress" type="text" placeholder="0x..."></label>
+    <label>Lock contract address (optional) <input id="lockAddress" type="text" placeholder="0x..."></label>
+    <label>Team allocation (%) <input id="teamAllocationPct" type="number" min="0" max="100"></label>
+    <label>Vesting (months) <input id="vestingMonths" type="number" min="0" max="60"></label>
+    <label>Vesting contract address (optional, for on-chain vesting check) <input id="vestingAddress" type="text" placeholder="0x..."></label>
+    <label class="check"><input id="multisig" type="checkbox"> Multisig treasury</label>
+    <label>Audit status
+      <select id="auditStatus">
+        <option value="audited">Audited</option>
+        <option value="in-progress">In progress</option>
+        <option value="none">None</option>
+      </select>
+    </label>
+    <label>Audit link (optional, https) <input id="auditUrl" type="url" placeholder="https://..."></label>
+    <label>Docs URL (https) <input id="docsUrl" type="url"></label>
+    <label>Social URL (https) <input id="socialUrl" type="url"></label>
+    <label>Next milestone <input id="milestone" type="text"></label>
+    <label>RPC preset
+      <select id="rpcPreset">
+        <option value="base">Base</option>
+        <option value="ethereum">Ethereum</option>
+        <option value="arbitrum">Arbitrum</option>
+        <option value="bnb">BNB Chain</option>
+      </select>
+    </label>
+    <label>Custom RPC URL (optional, https) <input id="rpcUrl" type="url" placeholder="https://..."></label>
+    <button type="button" id="checkBtn" class="primary">Run read-only verification checks</button>
+    <p id="onchainLine" class="note" role="status"></p>
+  </section>
+
+  <section class="proof" aria-label="Public proof card">
+    <div class="stamp" id="stamp" aria-hidden="true">A</div>
+    <h2 id="cardName">Untitled launch</h2>
+    <p class="meta"><span id="cardTicker"></span> <span id="cardChain"></span></p>
+    <p class="score"><span id="scoreValue">0</span><small>/100</small> <strong>Grade <span id="gradeValue">D</span></strong></p>
+    <div class="bar"><div id="scoreBar"></div></div>
+    <h3>Verification levels</h3>
+    <ul id="verification"></ul>
+    <h3>Disclosure flags</h3>
+    <ul id="flags"></ul>
+    <h3>Proof JSON</h3>
+    <pre id="proofJson"></pre>
+    <button type="button" id="copyBtn">Copy proof JSON</button>
+  </section>
+</main>
+
+<footer>
+  <p>Sample presets are labelled sample data. Verification levels: verified means confirmed by a read-only on-chain or link check; partial means some evidence was found but not full proof; declared means creator-reported only. A lock balance proves LP tokens sit in the lock contract now, not an unlock date. Nothing here is a safety guarantee.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
