@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ProofOfLaunch logo">
+  <rect width="512" height="512" fill="#000"/>
+  <path fill="#9dff00" d="M150 84h118c64 0 112 42 112 100s-48 100-112 100h-54v96h-64V84zm64 58v84h48c30 0 52-17 52-42s-22-42-52-42h-48z"/>
+  <path fill="#9dff00" d="M150 380h64l-12 34h-40z"/>
+  <path fill="#9dff00" d="M182 424c12 14 12 30 0 44-12-14-12-30 0-44z"/>
+</svg>
